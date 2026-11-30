@@ -55,7 +55,7 @@ For an in-depth breakdown of design patterns, directory conventions, and coding 
 ### Prerequisites
 
 - **Node.js**: `v20.x` or later recommended
-- **NPM**: `v11.x` or later (configured with `packageManager: npm@11.6.2`)
+- **PNPM**: `v12.23.X` or later (configured with `packageManager: pnpm@12.23.0`)
 
 ### Installation
 
@@ -68,7 +68,7 @@ For an in-depth breakdown of design patterns, directory conventions, and coding 
 
 2. Install dependencies:
    ```bash
-   npm install
+   pnpm install
    ```
 
 ### Development Server
@@ -76,7 +76,7 @@ For an in-depth breakdown of design patterns, directory conventions, and coding 
 Run the development server and automatically open the application in your default browser:
 
 ```bash
-npm start
+pnpm start
 ```
 
 Navigate to `http://localhost:4200/`. The app automatically reloads on source code changes.
@@ -86,7 +86,7 @@ Navigate to `http://localhost:4200/`. The app automatically reloads on source co
 Compile the production-ready build to the `dist/` directory:
 
 ```bash
-npm run build
+pnpm run build
 ```
 
 ### Testing
@@ -94,7 +94,7 @@ npm run build
 Run unit tests via Vitest:
 
 ```bash
-npm test
+pnpm test
 ```
 
 ---
