@@ -12,3 +12,211 @@
   color: $quaternary-font-clr;
   text-align: center;
 }
+
+.train-page-skeleton {
+  @include flexbox(column, flex-start, stretch, $paddingXL);
+  width: 100%;
+}
+
+.skeleton-wave {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba($primary-border-clr, 0.45);
+
+  &::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    content: '';
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba($accent-clr, 0.12) 50%,
+      transparent 100%
+    );
+    transform: translateX(-100%);
+    animation: skeleton-wave 1.6s ease-in-out infinite;
+  }
+}
+
+.skeleton-pill {
+  border-radius: $radiusM;
+}
+
+.skeleton-back-link {
+  width: 120px;
+  height: 18px;
+}
+
+.hero-skeleton {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.85fr) minmax(0, 1.15fr);
+  min-height: 18rem;
+  overflow: hidden;
+  border: 1px solid $primary-border-clr;
+  border-radius: $radiusXL;
+  box-shadow: $shadowXL;
+}
+
+.skeleton-image {
+  min-height: 100%;
+  background-color: $secondary-clr;
+}
+
+.hero-skeleton-content {
+  @include flexbox(column, center, flex-start, $paddingS);
+  padding: $padding2XL;
+}
+
+.skeleton-label {
+  width: 90px;
+  height: 16px;
+}
+
+.skeleton-title {
+  width: 65%;
+  height: 28px;
+}
+
+.hero-skeleton-stats {
+  @include flexbox(row, flex-start, center, $paddingXL, wrap);
+  margin-top: $paddingS;
+}
+
+.skeleton-stat-item {
+  @include flexbox(column, flex-start, flex-start, $paddingXXS);
+}
+
+.skeleton-stat-label {
+  width: 60px;
+  height: 12px;
+}
+
+.skeleton-stat-value {
+  width: 40px;
+  height: 20px;
+}
+
+.tabs-skeleton {
+  @include flexbox(row, flex-start, center, $paddingXL);
+  padding-bottom: $paddingS;
+  border-bottom: 1px solid $primary-border-clr;
+}
+
+.skeleton-tab {
+  width: 110px;
+  height: 20px;
+}
+
+.cards-skeleton {
+  @include flexbox(column, flex-start, stretch, 20px);
+}
+
+.card-skeleton {
+  @include flexbox(row, space-between, center, $paddingL);
+  width: 100%;
+  padding: $paddingM $paddingL;
+  background-color: $primary-clr;
+  border: 1px solid $primary-border-clr;
+  border-radius: $radiusL;
+  box-shadow: $shadowXL;
+  box-sizing: border-box;
+}
+
+.card-skeleton-route {
+  @include flexbox(row, flex-start, center, $paddingM);
+  min-width: 0;
+}
+
+.skeleton-city {
+  width: 100px;
+  height: 18px;
+}
+
+.skeleton-arrow {
+  width: 18px;
+  height: 18px;
+  border-radius: $radiusM;
+}
+
+.card-skeleton-actions {
+  @include flexbox(row, flex-start, center, $paddingL);
+  flex: 0 0 auto;
+}
+
+.skeleton-time {
+  width: 70px;
+  height: 18px;
+}
+
+.skeleton-button {
+  width: 68px;
+  height: 38px;
+  border-radius: $radiusM;
+}
+
+@keyframes skeleton-wave {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (max-width: $breakpointS) {
+  .train-page-skeleton {
+    gap: $paddingL;
+  }
+
+  .hero-skeleton {
+    grid-template-columns: 1fr;
+  }
+
+  .skeleton-image {
+    height: 12rem;
+  }
+
+  .hero-skeleton-content {
+    padding: $paddingL;
+  }
+
+  .tabs-skeleton {
+    gap: $paddingL;
+  }
+
+  .card-skeleton {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .card-skeleton-route {
+    @include flexbox(row, space-between, center, $paddingXS);
+    width: 100%;
+  }
+
+  .card-skeleton-actions {
+    justify-content: space-between;
+    width: 100%;
+  }
+}
+
+@media (max-width: $breakpointXS) {
+  :host {
+    width: min(100% - 2rem, 70.8rem);
+  }
+
+  .card-skeleton {
+    padding: $paddingL;
+  }
+
+  .card-skeleton-actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: $paddingS;
+  }
+
+  .skeleton-button {
+    width: 100%;
+    height: 40px;
+  }
+}

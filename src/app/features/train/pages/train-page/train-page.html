@@ -9,7 +9,50 @@
 } @else {
 <app-coaches-list [coaches]="train.coaches"></app-coaches-list>
 } } @else if (trainResource.isLoading()) {
-<p class="train-page-status">Loading train details...</p>
+<!--display skeletons while train data is loading-->
+<div class="train-page-skeleton" aria-hidden="true">
+  <div class="skeleton-pill skeleton-back-link skeleton-wave"></div>
+
+  <article class="hero-skeleton">
+    <div class="skeleton-image skeleton-wave"></div>
+    <div class="hero-skeleton-content">
+      <span class="skeleton-pill skeleton-label skeleton-wave"></span>
+      <div class="skeleton-pill skeleton-title skeleton-wave"></div>
+      <div class="hero-skeleton-stats">
+        <div class="skeleton-stat-item">
+          <span class="skeleton-pill skeleton-stat-label skeleton-wave"></span>
+          <span class="skeleton-pill skeleton-stat-value skeleton-wave"></span>
+        </div>
+        <div class="skeleton-stat-item">
+          <span class="skeleton-pill skeleton-stat-label skeleton-wave"></span>
+          <span class="skeleton-pill skeleton-stat-value skeleton-wave"></span>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <div class="tabs-skeleton">
+    <span class="skeleton-pill skeleton-tab skeleton-wave"></span>
+    <span class="skeleton-pill skeleton-tab skeleton-wave"></span>
+  </div>
+
+  <div class="cards-skeleton">
+    @for (item of skeletonItems; track item) {
+    <article class="card-skeleton">
+      <div class="card-skeleton-route">
+        <span class="skeleton-pill skeleton-city skeleton-wave"></span>
+        <span class="skeleton-pill skeleton-arrow skeleton-wave"></span>
+        <span class="skeleton-pill skeleton-city skeleton-wave"></span>
+      </div>
+      <div class="card-skeleton-actions">
+        <span class="skeleton-pill skeleton-time skeleton-wave"></span>
+        <span class="skeleton-pill skeleton-button skeleton-wave"></span>
+      </div>
+    </article>
+    }
+  </div>
+</div>
 } @else if (trainResource.error()) {
+<!--error message in case if the is error(duh)-->
 <p class="train-page-status">Unable to load this train. Please try again later.</p>
 }

@@ -18,6 +18,8 @@ import { CoachesList } from '../../components/train/coaches-list/coaches-list';
 export class TrainPage {
   private readonly trainService = inject(TrainService);
 
+  public readonly skeletonItems = [1, 2, 3];
+
   public id = input.required<number, string | number>({
     transform: (val) => Number(val),
   });
