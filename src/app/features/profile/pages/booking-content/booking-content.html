@@ -104,5 +104,50 @@
       </button>
     </div>
   </article>
+  } @else if (bookingResource.isLoading()) {
+  <article class="booking-card booking-card-skeleton" aria-hidden="true">
+    <div class="skeleton-image skeleton-wave"></div>
+
+    <div class="booking-header booking-header-skeleton">
+      <div class="skeleton-pill skeleton-route skeleton-wave"></div>
+      <div class="skeleton-pill skeleton-price skeleton-wave"></div>
+    </div>
+
+    <div class="booking-details booking-details-skeleton">
+      <div class="detail-row">
+        <div class="skeleton-pill skeleton-label skeleton-wave"></div>
+        <div class="skeleton-pill skeleton-value skeleton-wave"></div>
+      </div>
+      <div class="detail-row">
+        <div class="skeleton-pill skeleton-label skeleton-wave"></div>
+        <div class="skeleton-pill skeleton-value skeleton-wave"></div>
+      </div>
+      <div class="detail-row">
+        <div class="skeleton-pill skeleton-label skeleton-wave"></div>
+        <div class="skeleton-pill skeleton-value skeleton-wave"></div>
+      </div>
+      <div class="detail-row">
+        <div class="skeleton-pill skeleton-label skeleton-wave"></div>
+        <div class="skeleton-pill skeleton-value skeleton-wave"></div>
+      </div>
+      <div class="detail-row">
+        <div class="skeleton-pill skeleton-label skeleton-wave"></div>
+        <div class="skeleton-pill skeleton-value skeleton-wave"></div>
+      </div>
+      <div class="detail-row">
+        <div class="skeleton-pill skeleton-label skeleton-wave"></div>
+        <div class="skeleton-pill skeleton-value skeleton-wave"></div>
+      </div>
+      <div class="detail-row">
+        <div class="skeleton-pill skeleton-label skeleton-wave"></div>
+        <div class="skeleton-pill skeleton-value skeleton-wave"></div>
+      </div>
+    </div>
+
+    <div class="booking-actions booking-actions-skeleton">
+      <div class="skeleton-pill skeleton-action-button skeleton-wave"></div>
+      <div class="skeleton-pill skeleton-action-button skeleton-wave"></div>
+    </div>
+  </article>
   }
 </div>

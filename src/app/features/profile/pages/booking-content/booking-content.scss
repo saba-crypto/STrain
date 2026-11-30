@@ -209,9 +209,92 @@
   border-color: $accent-clr-hover;
 }
 
+.skeleton-wave {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba($primary-border-clr, 0.45);
+
+  &::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    content: '';
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba($accent-clr, 0.12) 50%,
+      transparent 100%
+    );
+    transform: translateX(-100%);
+    animation: skeleton-wave 1.6s ease-in-out infinite;
+  }
+}
+
+.skeleton-pill {
+  border-radius: $radiusM;
+}
+
+.booking-card-skeleton {
+  .skeleton-image {
+    width: 100%;
+    height: 180px;
+    border-bottom: 1px solid $primary-border-clr;
+    border-radius: $radiusL;
+  }
+
+  .booking-header-skeleton {
+    .skeleton-route {
+      width: min(280px, 70%);
+      height: 24px;
+    }
+
+    .skeleton-price {
+      width: 70px;
+      height: 28px;
+      justify-self: end;
+    }
+  }
+
+  .booking-details-skeleton {
+    .detail-row {
+      .skeleton-label {
+        width: 80px;
+        height: 16px;
+      }
+
+      .skeleton-value {
+        width: 140px;
+        height: 16px;
+        justify-self: end;
+      }
+    }
+  }
+
+  .booking-actions-skeleton {
+    .skeleton-action-button {
+      width: 110px;
+      height: 36px;
+    }
+  }
+}
+
+@keyframes skeleton-wave {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
 @media (max-width: $breakpointS) {
   .train-image {
     height: 150px;
+  }
+
+  .booking-card-skeleton {
+    .skeleton-image {
+      height: 150px;
+    }
   }
 
   .booking-header {
@@ -230,6 +313,33 @@
 @media (max-width: $breakpointXS) {
   .booking-header {
     grid-template-columns: 1fr;
+  }
+
+  .booking-card-skeleton {
+    .booking-header-skeleton {
+      grid-template-columns: 1fr;
+
+      .skeleton-price {
+        justify-self: start;
+      }
+    }
+
+    .booking-details-skeleton {
+      .detail-row {
+        .skeleton-value {
+          justify-self: start;
+        }
+      }
+    }
+
+    .booking-actions-skeleton {
+      flex-direction: column;
+
+      .skeleton-action-button {
+        width: 100%;
+        height: 40px;
+      }
+    }
   }
 
   .booking-actions {
