@@ -19,7 +19,7 @@ this project doesn't have to be exact 1 to 1 copy of the original project, since
 
 - avoid any non-necessary, logic and complexity when writing code.
 - you should nest scss code but not beyond 4 indents
-- always prioritize signals over subjects(all types of subjects), reactive or template driven forms.
+- always prioritize signals over subjects(all types of subjects), and signal forms over reactive or template driven forms.
 - read Architecture.md and follow every single convention written there.
 - I don't want you to make any git commits or git push, this job is only for owner of this project.
 - **do not touch or modify /node_modules, /.angular, /.vscode, /dist or any documentation file(.md)**
