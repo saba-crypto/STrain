@@ -1,0 +1,221 @@
+<div
+  class="sidebar-backdrop"
+  [class.sidebar-backdrop-visible]="isOpen()"
+  (click)="close()"
+  aria-hidden="true"
+></div>
+
+<aside
+  class="sidebar"
+  [class.sidebar-open]="isOpen()"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Navigation menu"
+>
+  <div class="sidebar-header">
+    <a routerLink="/" (click)="close()" class="sidebar-logo">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          d="M4 15V9a8 8 0 0 1 16 0v6"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+        ></path>
+        <rect
+          x="3"
+          y="15"
+          width="18"
+          height="4"
+          rx="2"
+          stroke="currentColor"
+          stroke-width="1.5"
+        ></rect>
+        <circle cx="7.5" cy="17" r="1" fill="currentColor"></circle>
+        <circle cx="16.5" cy="17" r="1" fill="currentColor"></circle>
+        <line
+          x1="6"
+          y1="21"
+          x2="6"
+          y2="23"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+        ></line>
+        <line
+          x1="18"
+          y1="21"
+          x2="18"
+          y2="23"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+        ></line>
+      </svg>
+      <div class="sidebar-logo-text">
+        <span class="sidebar-logo-name">S</span><span class="sidebar-logo-name-suffix">Train</span>
+      </div>
+    </a>
+
+    <button
+      (click)="close()"
+      class="sidebar-close-button"
+      type="button"
+      aria-label="Close navigation menu"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          d="M18 6L6 18M6 6l12 12"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+  </div>
+
+  <nav class="sidebar-nav" aria-label="Mobile navigation">
+    <ul class="sidebar-nav-list">
+      <li class="sidebar-nav-item">
+        <a
+          routerLink="/"
+          (click)="close()"
+          class="sidebar-nav-link"
+          routerLinkActive="sidebar-nav-link-active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M9 22V12h6v10"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>Home</span>
+        </a>
+      </li>
+
+      <li class="sidebar-nav-item">
+        <a
+          routerLink="/trains"
+          (click)="close()"
+          class="sidebar-nav-link"
+          routerLinkActive="sidebar-nav-link-active"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M4 15V9a8 8 0 0 1 16 0v6"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+            <rect
+              x="3"
+              y="15"
+              width="18"
+              height="4"
+              rx="2"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+            <circle cx="7.5" cy="17" r="1" fill="currentColor" />
+            <circle cx="16.5" cy="17" r="1" fill="currentColor" />
+            <line x1="6" y1="21" x2="6" y2="23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            <line x1="18" y1="21" x2="18" y2="23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          <span>Trains</span>
+        </a>
+      </li>
+
+      @if (isAuthenticated()) {
+      <li class="sidebar-nav-item">
+        <a
+          routerLink="/profile"
+          (click)="close()"
+          class="sidebar-nav-link"
+          routerLinkActive="sidebar-nav-link-active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5" />
+            <path
+              d="M4 20c0-4 3.6-7 8-7s8 3 8 7"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span>Profile</span>
+        </a>
+      </li>
+
+      <li class="sidebar-nav-item">
+        <a
+          routerLink="/profile/bookings"
+          (click)="close()"
+          class="sidebar-nav-link"
+          routerLinkActive="sidebar-nav-link-active"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.5" />
+            <path
+              d="M16 2v4M8 2v4M3 10h18M8 14h8M8 18h5"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span>Bookings</span>
+        </a>
+      </li>
+
+      <li class="sidebar-nav-item">
+        <a
+          routerLink="/profile/settings"
+          (click)="close()"
+          class="sidebar-nav-link"
+          routerLinkActive="sidebar-nav-link-active"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06A1.65 1.65 0 0 0 15 19.4a1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1 2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15H4a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09A1.65 1.65 0 0 0 15 4.6a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09A1.65 1.65 0 0 0 19.4 15Z"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+          </svg>
+          <span>Settings</span>
+        </a>
+      </li>
+      }
+    </ul>
+  </nav>
+
+  @if (!isAuthenticated()) {
+  <div class="sidebar-auth-actions">
+    <a
+      routerLink="/auth/login"
+      (click)="close()"
+      class="button button-login"
+    >
+      Sign In
+    </a>
+    <a
+      routerLink="/auth/register"
+      (click)="close()"
+      class="button button-register"
+    >
+      Get Started
+    </a>
+  </div>
+  }
+</aside>

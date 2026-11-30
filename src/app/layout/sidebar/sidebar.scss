@@ -1,0 +1,214 @@
+@use '../../shared/styles/index' as *;
+
+:host {
+  display: contents;
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 998;
+  background-color: rgba($bg-clr, 0.7);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+  pointer-events: none;
+
+  &.sidebar-backdrop-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+}
+
+.sidebar {
+  @include flexbox(column, flex-start, stretch, $paddingL);
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+  width: min(82vw, 320px);
+  padding: $paddingL;
+  background-color: $primary-clr;
+  border-left: 1px solid $primary-border-clr;
+  box-shadow: $shadowXL;
+  box-sizing: border-box;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-y: auto;
+
+  &.sidebar-open {
+    transform: translateX(0);
+  }
+}
+
+.sidebar-header {
+  @include flexbox(row, space-between, center);
+  width: 100%;
+  padding-bottom: $paddingM;
+  border-bottom: 1px solid $primary-border-clr;
+}
+
+.sidebar-logo {
+  @include flexbox(row, center, center, 10px);
+  color: $accent-clr;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.sidebar-logo-text {
+  @include flexbox(row, center, center);
+  font-size: $font-sizeS;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.sidebar-logo-name-suffix {
+  color: $secondary-font-clr;
+}
+
+.sidebar-close-button {
+  @include flexbox(column, center, center);
+  width: 36px;
+  height: 36px;
+  padding: $paddingXS;
+  color: $secondary-font-clr;
+  background: transparent;
+  border: 1px solid $primary-border-clr;
+  border-radius: $radiusM;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+
+  &:hover {
+    color: $accent-clr;
+    border-color: $accent-clr;
+    background-color: $primary-hover-clr;
+  }
+}
+
+.sidebar-nav {
+  flex: 1;
+  width: 100%;
+}
+
+.sidebar-nav-list {
+  @include flexbox(column, flex-start, stretch, 6px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sidebar-nav-item {
+  width: 100%;
+}
+
+.sidebar-nav-link {
+  @include flexbox(row, flex-start, center, $paddingM);
+  width: 100%;
+  padding: $paddingM $paddingL;
+  color: $secondary-font-clr;
+  font-size: $font-sizeS;
+  font-weight: 600;
+  text-decoration: none;
+  background-color: transparent;
+  border-radius: $radiusM;
+  box-sizing: border-box;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
+
+  svg {
+    flex-shrink: 0;
+    color: $optional-font-clr;
+    transition: color 0.2s ease;
+  }
+
+  &:hover {
+    color: $accent-clr;
+    background-color: $primary-hover-clr;
+    transform: translateX(3px);
+
+    svg {
+      color: $accent-clr;
+    }
+  }
+
+  &.sidebar-nav-link-active {
+    color: $accent-clr;
+    background-color: $faded-accent-clr;
+
+    svg {
+      color: $accent-clr;
+    }
+  }
+}
+
+.sidebar-auth-actions {
+  @include flexbox(column, flex-start, stretch, $paddingS);
+  width: 100%;
+  padding-top: $paddingM;
+  border-top: 1px solid $primary-border-clr;
+}
+
+.button {
+  @include flexbox(row, center, center);
+  width: 100%;
+  padding: $paddingM $paddingL;
+  font-size: $font-sizeXS;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: $radiusM;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition:
+    background-color 0.25s,
+    border-color 0.25s,
+    color 0.25s,
+    transform 0.25s;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.button-login {
+  color: $accent-clr;
+  background-color: transparent;
+  border: 1px solid $accent-clr;
+
+  &:hover {
+    color: $tertiary-font-clr;
+    background-color: $accent-clr-hover;
+    border-color: $accent-clr-hover;
+  }
+}
+
+.button-register {
+  color: $tertiary-font-clr;
+  background-color: $accent-clr;
+  border: 1px solid $accent-clr;
+
+  &:hover {
+    background-color: $accent-clr-hover;
+    border-color: $accent-clr-hover;
+  }
+}
+
+@media (min-width: calc(#{$breakpointM} + 1px)) {
+  .sidebar,
+  .sidebar-backdrop {
+    display: none;
+  }
+}

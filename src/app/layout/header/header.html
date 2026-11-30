@@ -81,7 +81,12 @@
         </div>
         }
       </nav>
-      <button class="menu-toggle" type="button" aria-label="Open navigation menu">
+      <button
+        (click)="openSidebar()"
+        class="menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+      >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path
             d="M4 6h16M4 12h16M4 18h16"
@@ -94,3 +99,4 @@
     </div>
   </div>
 </header>
+<app-sidebar [isOpen]="isSidebarOpen()" (closed)="closeSidebar()"></app-sidebar>
