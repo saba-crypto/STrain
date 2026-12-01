@@ -5,7 +5,7 @@
   (destination)="changeDestination($event)"
   (filterClear)="clearFilters()"
   [trainsResource]="trainsResource"
-  [stations]="(stations$ | async) ?? []"
+  [stationsResource]="stationsResource"
   [searchState]="searchState()"
   [origin]="origin()"
   [destination]="destination()"

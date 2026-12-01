@@ -13,7 +13,7 @@ import { Station } from '../../../models/station.model';
 })
 export class PageContent {
   public trainsResource = input.required<ResourceRef<Train[]>>();
-  public stations = input<Station[]>([]);
+  public stationsResource = input.required<ResourceRef<Station[]>>();
   public searchState = input<string>();
   public originInput = input<string>('', { alias: 'origin' });
   public destinationInput = input<string>('', { alias: 'destination' });

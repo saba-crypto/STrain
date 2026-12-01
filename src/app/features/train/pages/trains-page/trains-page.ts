@@ -3,7 +3,6 @@ import { PageHeading } from '../../components/trains/page-heading/page-heading';
 import { PageContent } from '../../components/trains/page-content/page-content';
 import { TrainService } from '../../services/train.service';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { AsyncPipe } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { map, Observable } from 'rxjs';
 import { StationService } from '../../services/station.service';
@@ -11,7 +10,7 @@ import { TrainsResponse } from '../../models/train.model';
 
 @Component({
   selector: 'app-trains-page',
-  imports: [PageHeading, PageContent, AsyncPipe],
+  imports: [PageHeading, PageContent],
   templateUrl: './trains-page.html',
   styleUrl: './trains-page.scss',
 })
@@ -38,11 +37,16 @@ export class TrainsPage implements OnInit {
     searchState: this.searchState(),
   }));
 
-  public stations$ = this.stationServices.getStations().pipe(
-    map((res) => {
-      return res.data;
-    }),
-  );
+  public stationsResource = rxResource({
+    defaultValue: [],
+    stream: () => {
+      return this.stationServices.getStations().pipe(
+        map((res) => {
+          return res.data;
+        }),
+      );
+    },
+  });
 
   //filtration logic
   public trainsResource = rxResource({

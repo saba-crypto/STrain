@@ -1,4 +1,4 @@
-import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, input, output, ChangeDetectionStrategy, ResourceRef } from '@angular/core';
 import { Station } from '../../../models/station.model';
 
 @Component({
@@ -9,7 +9,7 @@ import { Station } from '../../../models/station.model';
   styleUrl: './filters-sidebar.scss',
 })
 export class FiltersSidebar {
-  public stations = input<Station[]>([]);
+  public stationsResource = input.required<ResourceRef<Station[]>>();
   public searchState = input<string>();
   public originVal = input<string>('', { alias: 'origin' });
   public destinationVal = input<string>('', { alias: 'destination' });

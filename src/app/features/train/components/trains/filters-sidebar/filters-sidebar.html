@@ -41,7 +41,7 @@
           id="origin"
         >
           <option value="">Any origin</option>
-          @for (station of stations(); track station.id) {
+          @for (station of stationsResource().value(); track station.id) {
           <option [value]="station.name" [selected]="station.name === originVal()">{{station.name}}</option>
           }
         </select>
@@ -57,7 +57,7 @@
           id="destination"
         >
           <option value="">Any destination</option>
-          @for (station of stations(); track station.id) {
+          @for (station of stationsResource().value(); track station.id) {
           <option [value]="station.name" [selected]="station.name === destinationVal()">{{station.name}}</option>
           }
         </select>
