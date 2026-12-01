@@ -1,4 +1,13 @@
 @use './shared/styles/index' as *;
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.app-main {
+  flex: 1;
+}
 .toasts-list {
   @include flexbox(column, center, center, 20px);
   position: fixed;
