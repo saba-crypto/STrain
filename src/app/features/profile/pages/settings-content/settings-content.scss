@@ -63,6 +63,83 @@
   color: $error-clr;
 }
 
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: $paddingM;
+  width: 100%;
+}
+
+.theme-card {
+  @include flexbox(column, center, center, 10px);
+  padding: $paddingM;
+  background-color: $secondary-clr;
+  border: 1px solid $primary-border-clr;
+  border-radius: $radiusM;
+  color: $optional-font-clr;
+  font: inherit;
+  font-size: $font-sizeXS;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    transform 150ms ease;
+
+  &:hover {
+    border-color: $accent-clr;
+    background-color: $primary-hover-clr;
+    transform: translateY(-2px);
+  }
+}
+
+.theme-card-active {
+  border-color: $accent-clr;
+  color: $secondary-font-clr;
+}
+
+.theme-swatch {
+  @include flexbox(row, center, center);
+  width: 48px;
+  height: 48px;
+  border-radius: $radiusM;
+  border: 2px solid $primary-border-clr;
+  color: $tertiary-font-clr;
+}
+
+.theme-check-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.theme-swatch-default {
+  background: linear-gradient(135deg, #0d1226 50%, #c9a84c 50%);
+}
+
+.theme-swatch-light {
+  background: linear-gradient(135deg, #f4f6f9 50%, #1d4ed8 50%);
+}
+
+.theme-swatch-emerald {
+  background: linear-gradient(135deg, #071712 50%, #34d399 50%);
+}
+
+.theme-swatch-crimson {
+  background: linear-gradient(135deg, #160a0e 50%, #e11d48 50%);
+}
+
+.theme-swatch-ocean {
+  background: linear-gradient(135deg, #06131f 50%, #38bdf8 50%);
+}
+
+.theme-swatch-slate {
+  background: linear-gradient(135deg, #121417 50%, #a78bfa 50%);
+}
+
+.theme-name {
+  text-align: center;
+}
+
 .settings-form {
   display: flex;
   flex-direction: column;
