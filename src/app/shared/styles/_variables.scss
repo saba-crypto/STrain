@@ -1,25 +1,25 @@
 //colors(mainly used as background colors)
-$bg-clr: #0d1226;
+$bg-clr: var(--bg-clr);
 
-$primary-clr: #131929; //#1e2840;
-$primary-hover-clr: #1a2235;
+$primary-clr: var(--primary-clr);
+$primary-hover-clr: var(--primary-hover-clr);
 
-$secondary-clr: #0d1226;
+$secondary-clr: var(--secondary-clr);
 
-$accent-clr: #c9a84c;
-$accent-clr-hover: #d4b568;
-$faded-accent-clr: #d4b56898;
+$accent-clr: var(--accent-clr);
+$accent-clr-hover: var(--accent-clr-hover);
+$faded-accent-clr: var(--faded-accent-clr);
 
-$success-clr: #1db954;
-$faded-success-clr: #1db95498;
+$success-clr: var(--success-clr);
+$faded-success-clr: var(--faded-success-clr);
 
-$error-clr: #e05c5c;
-$faded-error-clr: #e05c5c98;
+$error-clr: var(--error-clr);
+$faded-error-clr: var(--faded-error-clr);
 
 //borders
-$primary-border-clr: #2a3350;
-$secondary-border-clr: #c9a84c;
-$optional-border-clr: #c9a84c4d;
+$primary-border-clr: var(--primary-border-clr);
+$secondary-border-clr: var(--secondary-border-clr);
+$optional-border-clr: var(--optional-border-clr);
 
 $radiusM: 8px;
 $radiusL: 16px;
@@ -27,18 +27,18 @@ $radiusXL: 24px;
 $radius-full: 999px;
 
 //shadows
-$shadowXL: 0 16px 32px 0 rgba(0, 0, 0, 0.5);
-$shadow-button-hover: 0 6px 20px rgba(201, 168, 76, 0.45);
+$shadowXL: var(--shadow-xl);
+$shadow-button-hover: var(--shadow-button-hover);
 
 //fonts
 $primary-font: sagoe;
 
-$primary-font-clr: #c9a84c;
-$secondary-font-clr: #f0e6c8;
-$tertiary-font-clr: #0a0e1a;
-$faded-tertiary-font-clr: #4a4535;
-$quaternary-font-clr: #8a7f65;
-$optional-font-clr: #b8a882;
+$primary-font-clr: var(--primary-font-clr);
+$secondary-font-clr: var(--secondary-font-clr);
+$tertiary-font-clr: var(--tertiary-font-clr);
+$faded-tertiary-font-clr: var(--faded-tertiary-font-clr);
+$quaternary-font-clr: var(--quaternary-font-clr);
+$optional-font-clr: var(--optional-font-clr);
 
 $font-sizeXXXL: clamp(2.5rem, 12vw + 0.3rem, 6.5rem);
 $font-sizeXXL: clamp(2rem, 7vw + 0.3rem, 5.1rem);
