@@ -11,7 +11,6 @@ export const authGuard: CanActivateFn = (route, state) => {
     return true;
   } else {
     toastService.show('Please Register First', 'error');
-    router.navigate(['auth/login']);
-    return false;
+    return router.createUrlTree(['/auth/login']);
   }
 };
