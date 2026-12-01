@@ -70,4 +70,11 @@ export const routes: Routes = [
       },
     ],
   },
+  {
+    path: '**',
+    loadComponent: () =>
+      import('./features/not-found/pages/not-found-page/not-found-page').then(
+        (m) => m.NotFoundPage,
+      ),
+  },
 ];

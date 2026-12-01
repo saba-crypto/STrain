@@ -1,0 +1,109 @@
+@use '../../../../shared/styles' as *;
+
+:host {
+  display: block;
+}
+
+.not-found-page {
+  @include flexbox(row, center, center);
+  min-height: calc(100dvh - 160px);
+  padding: $padding3XL $paddingL;
+  background-color: $bg-clr;
+}
+
+.not-found-card {
+  @include flexbox(column, center, center, 16px);
+  width: 100%;
+  max-width: 520px;
+  padding: $padding2XL $paddingXL;
+  background-color: $primary-clr;
+  border: 1px solid $primary-border-clr;
+  border-radius: $radiusL;
+  box-shadow: $shadowXL;
+  text-align: center;
+}
+
+.not-found-icon-wrap {
+  @include flexbox(row, center, center);
+  width: 64px;
+  height: 64px;
+  border-radius: $radius-full;
+  background-color: $secondary-clr;
+  border: 1px solid $optional-border-clr;
+  color: $accent-clr;
+}
+
+.not-found-icon {
+  width: 30px;
+  height: 30px;
+}
+
+.not-found-code {
+  margin: 0;
+  color: $accent-clr;
+  font-size: $font-sizeXXL;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+.not-found-title {
+  margin: 0;
+  color: $secondary-font-clr;
+  font-size: $font-sizeL;
+  font-weight: 700;
+}
+
+.not-found-description {
+  max-width: 380px;
+  margin: 0 0 $paddingS;
+  color: $optional-font-clr;
+  font-size: $font-sizeS;
+  line-height: 1.6;
+}
+
+.not-found-actions {
+  @include flexbox(row, center, center, 12px);
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.not-found-button {
+  @include flexbox(row, center, center);
+  min-height: 44px;
+  padding: $paddingS $paddingXL;
+  border-radius: $radiusM;
+  font-size: $font-sizeS;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 150ms ease,
+    box-shadow 150ms ease;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.not-found-button-primary {
+  background-color: $accent-clr;
+  color: $tertiary-font-clr;
+
+  &:hover {
+    background-color: $accent-clr-hover;
+    box-shadow: $shadow-button-hover;
+  }
+}
+
+.not-found-button-secondary {
+  background-color: $secondary-clr;
+  border: 1px solid $primary-border-clr;
+  color: $secondary-font-clr;
+
+  &:hover {
+    border-color: $accent-clr;
+    background-color: $primary-hover-clr;
+  }
+}
