@@ -1,0 +1,197 @@
+// Default theme (Midnight Gold)
+:root {
+  --bg-clr: #0d1226;
+
+  --primary-clr: #131929;
+  --primary-hover-clr: #1a2235;
+  --secondary-clr: #0d1226;
+
+  --accent-clr: #c9a84c;
+  --accent-clr-hover: #d4b568;
+  --faded-accent-clr: #d4b56898;
+
+  --success-clr: #1db954;
+  --faded-success-clr: #1db95498;
+
+  --error-clr: #e05c5c;
+  --faded-error-clr: #e05c5c98;
+
+  --primary-border-clr: #2a3350;
+  --secondary-border-clr: #c9a84c;
+  --optional-border-clr: #c9a84c4d;
+
+  --shadow-xl: 0 16px 32px 0 rgba(0, 0, 0, 0.5);
+  --shadow-button-hover: 0 6px 20px rgba(201, 168, 76, 0.45);
+
+  --primary-font-clr: #c9a84c;
+  --secondary-font-clr: #f0e6c8;
+  --tertiary-font-clr: #0a0e1a;
+  --faded-tertiary-font-clr: #4a4535;
+  --quaternary-font-clr: #8a7f65;
+  --optional-font-clr: #b8a882;
+}
+
+// Theme 2: Daylight (Light)
+[data-theme='light'] {
+  --bg-clr: #f4f6f9;
+
+  --primary-clr: #ffffff;
+  --primary-hover-clr: #eef1f6;
+  --secondary-clr: #e9edf4;
+
+  --accent-clr: #1d4ed8;
+  --accent-clr-hover: #1e40af;
+  --faded-accent-clr: #1d4ed898;
+
+  --success-clr: #16a34a;
+  --faded-success-clr: #16a34a98;
+
+  --error-clr: #dc2626;
+  --faded-error-clr: #dc262698;
+
+  --primary-border-clr: #d1d5db;
+  --secondary-border-clr: #1d4ed8;
+  --optional-border-clr: #1d4ed84d;
+
+  --shadow-xl: 0 16px 32px 0 rgba(15, 23, 42, 0.12);
+  --shadow-button-hover: 0 6px 20px rgba(29, 78, 216, 0.3);
+
+  --primary-font-clr: #1d4ed8;
+  --secondary-font-clr: #0f172a;
+  --tertiary-font-clr: #ffffff;
+  --faded-tertiary-font-clr: #94a3b8;
+  --quaternary-font-clr: #475569;
+  --optional-font-clr: #64748b;
+}
+
+// Theme 3: Emerald Express
+[data-theme='emerald'] {
+  --bg-clr: #071712;
+
+  --primary-clr: #0d231c;
+  --primary-hover-clr: #143228;
+  --secondary-clr: #071712;
+
+  --accent-clr: #34d399;
+  --accent-clr-hover: #6ee7b7;
+  --faded-accent-clr: #34d39998;
+
+  --success-clr: #22c55e;
+  --faded-success-clr: #22c55e98;
+
+  --error-clr: #f87171;
+  --faded-error-clr: #f8717198;
+
+  --primary-border-clr: #1b4336;
+  --secondary-border-clr: #34d399;
+  --optional-border-clr: #34d3994d;
+
+  --shadow-xl: 0 16px 32px 0 rgba(0, 0, 0, 0.55);
+  --shadow-button-hover: 0 6px 20px rgba(52, 211, 153, 0.4);
+
+  --primary-font-clr: #34d399;
+  --secondary-font-clr: #e2f5ed;
+  --tertiary-font-clr: #04120d;
+  --faded-tertiary-font-clr: #3b5e51;
+  --quaternary-font-clr: #7aa896;
+  --optional-font-clr: #a3c9ba;
+}
+
+// Theme 4: Crimson Rail
+[data-theme='crimson'] {
+  --bg-clr: #160a0e;
+
+  --primary-clr: #221016;
+  --primary-hover-clr: #2e161e;
+  --secondary-clr: #160a0e;
+
+  --accent-clr: #e11d48;
+  --accent-clr-hover: #f43f5e;
+  --faded-accent-clr: #e11d4898;
+
+  --success-clr: #22c55e;
+  --faded-success-clr: #22c55e98;
+
+  --error-clr: #fb7185;
+  --faded-error-clr: #fb718598;
+
+  --primary-border-clr: #441f2b;
+  --secondary-border-clr: #e11d48;
+  --optional-border-clr: #e11d484d;
+
+  --shadow-xl: 0 16px 32px 0 rgba(0, 0, 0, 0.55);
+  --shadow-button-hover: 0 6px 20px rgba(225, 29, 72, 0.45);
+
+  --primary-font-clr: #fb7185;
+  --secondary-font-clr: #fce7ec;
+  --tertiary-font-clr: #160a0e;
+  --faded-tertiary-font-clr: #6e3b49;
+  --quaternary-font-clr: #b07a87;
+  --optional-font-clr: #cfa3ad;
+}
+
+// Theme 5: Midnight Ocean
+[data-theme='ocean'] {
+  --bg-clr: #06131f;
+
+  --primary-clr: #0b1e30;
+  --primary-hover-clr: #112b44;
+  --secondary-clr: #06131f;
+
+  --accent-clr: #38bdf8;
+  --accent-clr-hover: #7dd3fc;
+  --faded-accent-clr: #38bdf898;
+
+  --success-clr: #2dd4bf;
+  --faded-success-clr: #2dd4bf98;
+
+  --error-clr: #f87171;
+  --faded-error-clr: #f8717198;
+
+  --primary-border-clr: #183a58;
+  --secondary-border-clr: #38bdf8;
+  --optional-border-clr: #38bdf84d;
+
+  --shadow-xl: 0 16px 32px 0 rgba(0, 0, 0, 0.55);
+  --shadow-button-hover: 0 6px 20px rgba(56, 189, 248, 0.4);
+
+  --primary-font-clr: #38bdf8;
+  --secondary-font-clr: #e0f2fe;
+  --tertiary-font-clr: #04101a;
+  --faded-tertiary-font-clr: #3d5f7a;
+  --quaternary-font-clr: #7ba3c2;
+  --optional-font-clr: #a5c4dc;
+}
+
+// Theme 6: Minimal Slate
+[data-theme='slate'] {
+  --bg-clr: #121417;
+
+  --primary-clr: #1b1e23;
+  --primary-hover-clr: #242830;
+  --secondary-clr: #121417;
+
+  --accent-clr: #a78bfa;
+  --accent-clr-hover: #c4b5fd;
+  --faded-accent-clr: #a78bfa98;
+
+  --success-clr: #34d399;
+  --faded-success-clr: #34d39998;
+
+  --error-clr: #f87171;
+  --faded-error-clr: #f8717198;
+
+  --primary-border-clr: #2e3440;
+  --secondary-border-clr: #a78bfa;
+  --optional-border-clr: #a78bfa4d;
+
+  --shadow-xl: 0 16px 32px 0 rgba(0, 0, 0, 0.55);
+  --shadow-button-hover: 0 6px 20px rgba(167, 139, 250, 0.4);
+
+  --primary-font-clr: #a78bfa;
+  --secondary-font-clr: #eceff4;
+  --tertiary-font-clr: #121417;
+  --faded-tertiary-font-clr: #4c566a;
+  --quaternary-font-clr: #8f9bb3;
+  --optional-font-clr: #b4bfd4;
+}

@@ -88,7 +88,7 @@ export class TrainsPage implements OnInit {
     clearTimeout(this.searchTimeout);
     this.searchTimeout = setTimeout(() => {
       this.searchState.set(query);
-    }, 300);
+    }, 400);
   }
 
   changeOrigin(origin: string) {
