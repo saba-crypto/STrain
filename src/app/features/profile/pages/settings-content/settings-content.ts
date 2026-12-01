@@ -1,6 +1,7 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { ProfileService } from '../../services/profile.service';
 import { ToastService } from '../../../../core/services/toast.service';
+import { themeOptions, ThemeId, ThemeService } from '../../../../core/services/theme.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { form, FormField, minLength, pattern, required, validate } from '@angular/forms/signals';
@@ -19,8 +20,16 @@ interface PasswordChangeModel {
 export class SettingsContent {
   private readonly profileService = inject(ProfileService);
   private toastService = inject(ToastService);
+  private themeService = inject(ThemeService);
   private destroyRef = inject(DestroyRef);
   private router = inject(Router);
+
+  protected readonly themes = themeOptions;
+  protected readonly currentTheme = this.themeService.currentTheme;
+
+  protected selectTheme(theme: ThemeId): void {
+    this.themeService.setTheme(theme);
+  }
 
   passwordModel = signal<PasswordChangeModel>({
     currentPassword: '',

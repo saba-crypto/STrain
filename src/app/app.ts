@@ -4,6 +4,7 @@ import { Header } from './layout/header/header';
 import { Footer } from './layout/footer/footer';
 import { Toast } from './shared/ui/toast/toast';
 import { AuthService } from './core/services/auth.service';
+import { ThemeService } from './core/services/theme.service';
 
 @Component({
   selector: 'app-root',
@@ -15,6 +16,7 @@ import { AuthService } from './core/services/auth.service';
 export class App {
   protected readonly title = signal('STrain');
   private authService = inject(AuthService);
+  private themeService = inject(ThemeService);
   constructor() {
     this.authService.init();
   }
