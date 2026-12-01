@@ -2,15 +2,6 @@ import { Routes } from '@angular/router';
 import { HomePage } from './features/home/pages/home-page/home-page';
 import { TrainsPage } from './features/train/pages/trains-page/trains-page';
 import { TrainPage } from './features/train/pages/train-page/train-page';
-import { Login } from './features/auth/pages/login/login';
-import { Register } from './features/auth/pages/register/register';
-import { Verification } from './features/auth/pages/verification/verification';
-import { ForgotPassword } from './features/auth/pages/forgot-password/forgot-password';
-import { ProfilePage } from './features/profile/pages/profile-page/profile-page';
-import { ProfileContent } from './features/profile/pages/profile-content/profile-content';
-import { SettingsContent } from './features/profile/pages/settings-content/settings-content';
-import { BookingsContent } from './features/profile/pages/bookings-content/bookings-content';
-import { BookingContent } from './features/profile/pages/booking-content/booking-content';
 import { BookingPage } from './features/booking/pages/booking-page/booking-page';
 import { authGuard } from './core/guards/auth-guard';
 
@@ -33,40 +24,55 @@ export const routes: Routes = [
   },
   {
     path: 'auth/login',
-    component: Login,
+    loadComponent: () => import('./features/auth/pages/login/login').then((m) => m.Login),
   },
   {
     path: 'auth/register',
-    component: Register,
+    loadComponent: () => import('./features/auth/pages/register/register').then((m) => m.Register),
   },
   {
     path: 'auth/verification/:email',
-    component: Verification,
+    loadComponent: () =>
+      import('./features/auth/pages/verification/verification').then((m) => m.Verification),
   },
   {
     path: 'auth/forgot-password',
-    component: ForgotPassword,
+    loadComponent: () =>
+      import('./features/auth/pages/forgot-password/forgot-password').then((m) => m.ForgotPassword),
   },
   {
     path: 'profile',
-    component: ProfilePage,
+    loadComponent: () =>
+      import('./features/profile/pages/profile-page/profile-page').then((m) => m.ProfilePage),
     canActivate: [authGuard],
     children: [
       {
         path: '',
-        component: ProfileContent,
+        loadComponent: () =>
+          import('./features/profile/pages/profile-content/profile-content').then(
+            (m) => m.ProfileContent,
+          ),
       },
       {
         path: 'bookings',
-        component: BookingsContent,
+        loadComponent: () =>
+          import('./features/profile/pages/bookings-content/bookings-content').then(
+            (m) => m.BookingsContent,
+          ),
       },
       {
         path: 'bookings/:id',
-        component: BookingContent,
+        loadComponent: () =>
+          import('./features/profile/pages/booking-content/booking-content').then(
+            (m) => m.BookingContent,
+          ),
       },
       {
         path: 'settings',
-        component: SettingsContent,
+        loadComponent: () =>
+          import('./features/profile/pages/settings-content/settings-content').then(
+            (m) => m.SettingsContent,
+          ),
       },
     ],
   },
