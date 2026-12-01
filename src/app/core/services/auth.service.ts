@@ -63,7 +63,7 @@ export class AuthService {
     });
   }
   refreshToken(): Observable<LoginResponse | null> {
-    const refreshToken = this.getRefreshtoken();
+    const refreshToken = this.getRefreshToken();
     if (!refreshToken) {
       return of(null);
     }
@@ -75,6 +75,10 @@ export class AuthService {
 
   verifyEmail(code: string, email: string) {
     return this.http.put(`${this.baseUrl}/auth/verify-email`, { email, code });
+  }
+
+  forgetPassword(email: string) {
+    return this.http.post(`${this.baseUrl}/auth/forget-password`, { email });
   }
 
   saveTokensToStorage(accessToken: string, refreshToken: string, rememberUser: boolean): void {
@@ -98,7 +102,7 @@ export class AuthService {
     return localStorage.getItem('accessToken') || sessionStorage.getItem('accessToken');
   }
 
-  getRefreshtoken(): string | null {
+  getRefreshToken(): string | null {
     return localStorage.getItem('refreshToken') || sessionStorage.getItem('refreshToken');
   }
 

@@ -5,6 +5,7 @@ import { TrainPage } from './features/train/pages/train-page/train-page';
 import { Login } from './features/auth/pages/login/login';
 import { Register } from './features/auth/pages/register/register';
 import { Verification } from './features/auth/pages/verification/verification';
+import { ForgotPassword } from './features/auth/pages/forgot-password/forgot-password';
 import { ProfilePage } from './features/profile/pages/profile-page/profile-page';
 import { ProfileContent } from './features/profile/pages/profile-content/profile-content';
 import { SettingsContent } from './features/profile/pages/settings-content/settings-content';
@@ -41,6 +42,10 @@ export const routes: Routes = [
   {
     path: 'auth/verification/:email',
     component: Verification,
+  },
+  {
+    path: 'auth/forgot-password',
+    component: ForgotPassword,
   },
   {
     path: 'profile',
