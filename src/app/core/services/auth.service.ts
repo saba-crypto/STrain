@@ -78,7 +78,7 @@ export class AuthService {
   }
 
   forgetPassword(email: string) {
-    return this.http.post(`${this.baseUrl}/auth/forget-password`, { email });
+    return this.http.post(`${this.baseUrl}/auth/forget-password/${email}`, {});
   }
 
   saveTokensToStorage(accessToken: string, refreshToken: string, rememberUser: boolean): void {
